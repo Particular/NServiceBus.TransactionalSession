@@ -46,6 +46,11 @@ sealed class OutboxTransactionalSession(IOutboxStorage outboxStorage,
 
     protected override async Task CommitInternal(CancellationToken cancellationToken = default)
     {
+        if (outboxTransaction is null)
+        {
+            throw new InvalidOperationException("Unable to commit a transaction that has not been opened.");
+        }
+
         var startTicks = Stopwatch.GetTimestamp();
 
         if (pendingOperations.HasOperations)
