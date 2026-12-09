@@ -177,7 +177,7 @@ sealed class OutboxTransactionalSession(IOutboxStorage outboxStorage,
         return transportOperations;
     }
 
-    static void SerializeRoutingStrategy(AddressTag addressTag, Dictionary<string, string> options)
+    static void SerializeRoutingStrategy(AddressTag addressTag, DispatchProperties options)
     {
         switch (addressTag)
         {
