@@ -46,6 +46,11 @@ sealed class OutboxTransactionalSession(IOutboxStorage outboxStorage,
 
     protected override async Task CommitInternal(CancellationToken cancellationToken = default)
     {
+        if (outboxTransaction is null)
+        {
+            throw new InvalidOperationException("Unable to commit a transaction that has not been opened.");
+        }
+
         var startTicks = Stopwatch.GetTimestamp();
 
         if (pendingOperations.HasOperations)
@@ -172,7 +177,7 @@ sealed class OutboxTransactionalSession(IOutboxStorage outboxStorage,
         return transportOperations;
     }
 
-    static void SerializeRoutingStrategy(AddressTag addressTag, Dictionary<string, string> options)
+    static void SerializeRoutingStrategy(AddressTag addressTag, DispatchProperties options)
     {
         switch (addressTag)
         {
