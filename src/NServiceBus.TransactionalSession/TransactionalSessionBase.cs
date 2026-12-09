@@ -145,7 +145,7 @@ abstract class TransactionalSessionBase(ICompletableSynchronizedStorageSession s
         await messageSession.Send(message, sendOptions, cancellationToken).ConfigureAwait(false);
     }
 
-    public async Task Send<T>(Action<T> messageConstructor, SendOptions sendOptions, CancellationToken cancellationToken = default)
+    public async Task Send<[DynamicallyAccessedMembers(DynamicMemberTypeAccess.Message)] T>(Action<T> messageConstructor, SendOptions sendOptions, CancellationToken cancellationToken = default)
     {
         ThrowIfInvalidState();
 
@@ -161,7 +161,7 @@ abstract class TransactionalSessionBase(ICompletableSynchronizedStorageSession s
         await messageSession.Publish(message, publishOptions, cancellationToken).ConfigureAwait(false);
     }
 
-    public async Task Publish<T>(Action<T> messageConstructor, PublishOptions publishOptions, CancellationToken cancellationToken = default)
+    public async Task Publish<[DynamicallyAccessedMembers(DynamicMemberTypeAccess.Message)] T>(Action<T> messageConstructor, PublishOptions publishOptions, CancellationToken cancellationToken = default)
     {
         ThrowIfInvalidState();
 

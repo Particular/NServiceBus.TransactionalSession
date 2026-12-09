@@ -2,6 +2,7 @@
 
 using Persistence;
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -32,7 +33,7 @@ public interface ITransactionalSession : IDisposable, IAsyncDisposable
     /// <param name="messageConstructor">An action which initializes properties of the message.</param>
     /// <param name="sendOptions">The options for the send.</param>
     /// <param name="cancellationToken">A <see cref="CancellationToken"/> to observe.</param>
-    Task Send<T>(Action<T> messageConstructor, SendOptions sendOptions, CancellationToken cancellationToken = default);
+    Task Send<[DynamicallyAccessedMembers(DynamicMemberTypeAccess.Message)] T>(Action<T> messageConstructor, SendOptions sendOptions, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Publish the message to subscribers.
@@ -49,7 +50,7 @@ public interface ITransactionalSession : IDisposable, IAsyncDisposable
     /// <param name="messageConstructor">An action which initializes properties of the message.</param>
     /// <param name="publishOptions">Specific options for this event.</param>
     /// <param name="cancellationToken">A <see cref="CancellationToken"/> to observe.</param>
-    Task Publish<T>(Action<T> messageConstructor, PublishOptions publishOptions, CancellationToken cancellationToken = default);
+    Task Publish<[DynamicallyAccessedMembers(DynamicMemberTypeAccess.Message)] T>(Action<T> messageConstructor, PublishOptions publishOptions, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Gets the synchronized storage session for processing the current message. NServiceBus makes sure the changes made
