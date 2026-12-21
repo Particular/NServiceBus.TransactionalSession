@@ -19,7 +19,7 @@ sealed class NonOutboxTransactionalSession(ICompletableSynchronizedStorageSessio
     : TransactionalSessionBase(synchronizedStorageSession, messageSession, dispatcher, customizations, endpointLoggingScope, logger)
 {
     protected override async Task OpenInternal(CancellationToken cancellationToken = default)
-        => await synchronizedStorageSession.Open(null, new TransportTransaction(), Context, cancellationToken).ConfigureAwait(false);
+        => await synchronizedStorageSession!.Open(null!, new TransportTransaction(), Context, cancellationToken).ConfigureAwait(false);
 
     protected override async Task CommitInternal(CancellationToken cancellationToken = default)
     {

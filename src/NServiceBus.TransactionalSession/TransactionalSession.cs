@@ -132,11 +132,12 @@ public abstract class TransactionalSession : Feature
         });
 
         context.Settings.AddStartupDiagnosticsSection("NServiceBus.TransactionalSession",
-            new
+            new TransactionalSessionDiagnostics
             {
                 UsingOutbox = outboxEnabled,
                 ProcessorEndpointAddress = informationHolder.ControlMessageProcessorAddress
-            });
+            },
+            TransactionalSessionDiagnosticsJsonContext.Default.TransactionalSessionDiagnostics);
 
         if (!informationHolder.IsOutboxEnabled)
         {
