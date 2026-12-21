@@ -131,15 +131,13 @@ public abstract class TransactionalSession : Feature
             return transactionalSession;
         });
 
-        // NServiceBus 10.3.0-alpha.8 marks this overload as not trim-safe
-#pragma warning disable IL2026
         context.Settings.AddStartupDiagnosticsSection("NServiceBus.TransactionalSession",
-            new
+            new TransactionalSessionDiagnostics
             {
                 UsingOutbox = outboxEnabled,
                 ProcessorEndpointAddress = informationHolder.ControlMessageProcessorAddress
-            });
-#pragma warning restore IL2026
+            },
+            TransactionalSessionDiagnosticsJsonContext.Default.TransactionalSessionDiagnostics);
 
         if (!informationHolder.IsOutboxEnabled)
         {
